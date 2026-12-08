@@ -26,7 +26,7 @@ npm test
 - `lorenz.js`: pure numerical functions, separate from rendering.
 - `tests/lorenz.test.mjs`: numerical checks, including convergence and sensitivity.
 
-Profile content and selected project descriptions come from [the public GitHub profile](https://github.com/sachha-naksha). The MaxToki project is identified as a fork. The site has no analytics, cookies, external JavaScript libraries, or runtime API requests.
+The opening portrait and personal bio were provided by Akanksha. Selected project descriptions and social links come from [the public GitHub profile](https://github.com/sachha-naksha). The MaxToki project is identified as a fork. The site has no analytics, cookies, external JavaScript libraries, or runtime API requests.
 
 ## Experiment
 

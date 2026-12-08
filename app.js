@@ -207,9 +207,9 @@ function drawBackground() {
   bg.clearRect(0, 0, w, h);
   const mobile = w < 760;
   const compact = w <= 560;
-  const cx = compact ? w * 0.53 : mobile ? w * 0.68 : w * 0.72;
-  const cy = compact ? 190 : mobile ? h * 0.43 : Math.min(h * 0.49, 450);
-  const scale = compact ? Math.min((w - 36) / 44, 4.5) : mobile ? Math.min(w / 40, 13) : Math.min(w * 0.59 / 44, h * 0.73 / 52);
+  const cx = compact ? w * 0.85 : mobile ? w * 0.82 : w * 0.77;
+  const cy = mobile ? h * 0.55 : Math.min(h * 0.49, 450);
+  const scale = compact ? Math.min(w / 44, 9) : mobile ? Math.min(w / 40, 13) : Math.min(w * 0.51 / 44, h * 0.73 / 52);
   const tilt = -0.12;
   const project = (p) => {
     const x = (p[0] + p[1] * 0.10) * scale;
@@ -222,12 +222,12 @@ function drawBackground() {
   gradient.addColorStop(1, colors.pink);
   bg.strokeStyle = gradient;
   bg.lineWidth = 0.85;
-  bg.globalAlpha = compact ? 0.7 : mobile ? 0.3 : 0.44;
+  bg.globalAlpha = compact ? 0.22 : mobile ? 0.3 : 0.44;
   bg.beginPath();
   backgroundOrbit.forEach((p, i) => { const v = project(p); if (!i) bg.moveTo(...v); else bg.lineTo(...v); });
   bg.stroke();
   const start = Math.floor(backgroundPhase) % (backgroundOrbit.length - 300);
-  bg.globalAlpha = mobile ? 0.6 : 0.95;
+  bg.globalAlpha = compact ? 0.35 : mobile ? 0.5 : 0.95;
   bg.lineWidth = 1.65;
   bg.shadowColor = colors.purple;
   bg.shadowBlur = 12;
