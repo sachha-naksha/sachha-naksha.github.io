@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="Akanksha Sachan — cell fate reprogramming, computation, and an interactive exploration of the Lorenz attractor and the butterfly effect.">
+  <meta property="og:title" content="Akanksha Sachan · Small changes, different futures">
+  <meta property="og:description" content="Cell fate, computation, and a little chaos. Explore the butterfly effect in an interactive Lorenz system.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Akanksha Sachan · A little chaos</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="background" aria-hidden="true"></canvas>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#home" aria-label="Akanksha Sachan, home">AS<span class="wordmark-spark">✳</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#experiment">A little chaos</a>
+    </nav>
+    <a class="header-contact" href="https://github.com/sachha-naksha">GitHub</a>
+  </header>
+  <main id="main">
+    <section id="home" class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Cell fate. Computation. Curiosity.</p>
+        <h1 id="hero-title">Akanksha<br><span>Sachan.</span></h1>
+        <p class="hero-description">Small changes.<br>Entirely different futures.</p>
+        <p class="hero-bio">Exploring cell fate reprogramming.<br><span>CMU–UPitt · Pittsburgh</span></p>
+        <div class="hero-actions"><a class="button primary" href="#experiment">Explore the butterfly effect</a><a class="text-link" href="#work">Selected work</a></div>
+      </div>
+      <div class="hero-caption"><span class="legend-line blue"></span><span class="legend-line pink"></span><span>The Lorenz attractor<br><small>Order in the unexpected.</small></span></div>
+      <div class="hero-bottom"><span>Keep creating till you run out of cake.</span><button type="button" id="motion-toggle" class="quiet-button" aria-pressed="false">Pause background</button></div>
+    </section>
+
+    <section class="about-section wrap section" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">A bit about me</p>
+      <div class="about-grid"><h2 id="about-title">Drawn to systems.<br><span class="muted">Curious about change.</span></h2><div class="about-copy"><p>I’m Akanksha, working on cell fate reprogramming at CMU–UPitt. My public projects explore cell-state dynamics, computational perturbations, and single-cell data.</p><p>This corner of the internet brings a few of those interests together—with a little chaos in the background.</p><div class="profile-links"><a href="https://github.com/sachha-naksha">GitHub</a><a href="https://www.linkedin.com/in/akanksha-sachan">LinkedIn</a><a href="https://x.com/sachha_naksha">X / Twitter</a></div></div></div>
+    </section>
+
+    <section class="work-section wrap section" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><div><p class="eyebrow">From my GitHub</p><h2 id="work-title">Selected work</h2></div><a class="text-link" href="https://github.com/sachha-naksha?tab=repositories">All repositories</a></div>
+      <div class="project-list">
+        <a class="project" href="https://github.com/sachha-naksha/FocalFire"><div class="project-mark mark-fire" aria-hidden="true">F<span>F</span></div><div class="project-body"><p class="project-tag">Cell-state dynamics</p><h3>FocalFire</h3><p>Factorized Interpretable Regulatory Encoding of cell-state dynamics.</p></div><span class="project-language">Jupyter Notebook</span></a>
+        <a class="project" href="https://github.com/sachha-naksha/maxtoki-perturb"><div class="project-mark mark-wave" aria-hidden="true">≈</div><div class="project-body"><p class="project-tag">Computational perturbations</p><h3>maxtoki-perturb</h3><p>In-silico perturbations with MaxToki, a temporal cell aging model.</p></div><span class="project-language">Python · Fork</span></a>
+        <a class="project" href="https://github.com/sachha-naksha/TA_muscle_ageing"><div class="project-mark mark-cell" aria-hidden="true">◎</div><div class="project-body"><p class="project-tag">Single-cell analysis</p><h3>TA_muscle_ageing</h3><p>Single-nucleus RNA analysis from mouse models of ERCC1 knock-out.</p></div><span class="project-language">Jupyter Notebook</span></a>
+      </div>
+    </section>
+
+    <section class="experiment-section wrap section" id="experiment" aria-labelledby="experiment-title">
+      <div class="section-heading experiment-heading"><div><p class="eyebrow">An experiment in possibility</p><h2 id="experiment-title">A little change.<br><span class="gradient-text">A different trajectory.</span></h2></div><p>Start two paths almost together.<br>Let the same rules take them apart.<br>This is the butterfly effect.</p></div>
+      <div class="lab">
+        <div class="lab-visual">
+          <div class="plot-heading"><span class="label">LORENZ SYSTEM</span><span class="projection">x–z projection</span></div>
+          <canvas id="attractor" role="img" aria-label="Lorenz system: blue solid trajectory A and pink dashed trajectory B projected onto the x–z plane. Their full three-dimensional separation is shown below.">Two trajectories of the Lorenz system. See time and separation below.</canvas>
+          <div class="plot-legend"><span><i class="swatch blue"></i>A · original</span><span><i class="swatch pink dashed"></i>B · perturbed</span></div>
+          <div class="plot-stats"><div><span class="label">Model time</span><strong id="model-time">0.00</strong></div><div><span class="label">3D separation</span><strong id="separation">0.00100</strong></div><div><span class="label">Growth vs. start</span><strong id="growth">1.0×</strong></div></div>
+          <div class="chart-heading"><span class="label">Separation over time</span><span class="chart-scale">logarithmic scale</span></div>
+          <canvas id="separation-chart" role="img" aria-label="Logarithmic chart of three-dimensional separation over model time. Separation may grow and shrink."></canvas>
+          <p id="plot-status" class="plot-status">Two almost identical starting points. Watch what happens.</p>
+        </div>
+        <aside class="lab-controls" aria-label="Simulation controls">
+          <p class="eyebrow">Change the beginning</p><h3>Set the initial conditions.</h3>
+          <p class="control-intro">Both paths follow the same equations. Only B’s starting x changes by ε.</p>
+          <form id="initial-form">
+            <fieldset><legend>Trajectory A starts at</legend><div class="coordinate-inputs"><label>x₀<input id="x0" name="x0" type="number" value="1" step="any" min="-30" max="30" required></label><label>y₀<input id="y0" name="y0" type="number" value="1" step="any" min="-30" max="30" required></label><label>z₀<input id="z0" name="z0" type="number" value="1" step="any" min="-30" max="60" required></label></div></fieldset>
+            <label class="epsilon-label" for="epsilon">Initial difference · ε</label>
+            <select id="epsilon" name="epsilon"><option value="0">0 · identical starts</option><option value="0.000001">0.000001 · one millionth</option><option value="0.0001">0.0001 · one ten-thousandth</option><option value="0.001" selected>0.001 · one thousandth</option><option value="0.01">0.01 · one hundredth</option><option value="0.1">0.1 · one tenth</option></select>
+            <p class="initial-preview" id="initial-preview">B starts at (1.001, 1, 1)</p>
+            <button class="button primary run-button" type="submit">Run experiment</button>
+          </form>
+          <div class="playback"><button id="pause" class="button secondary" type="button">Pause</button><button id="reset" class="quiet-button" type="button">Reset defaults</button></div>
+          <label class="speed-label" for="speed">Playback speed <output id="speed-output" for="speed">4×</output></label><input id="speed" type="range" min="1" max="10" step="1" value="4" aria-label="Playback speed">
+          <button id="advance" class="button secondary advance-button" type="button">Advance 10 model units</button>
+          <div class="experiment-note"><span class="note-star" aria-hidden="true">✳</span><p>Try <strong>ε = 0</strong> as a control. Identical beginnings produce identical paths.</p></div>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+
+      <div class="explanation-grid"><div><p class="eyebrow">Behind the butterfly</p><h3>Deterministic.<br>Still unpredictable.</h3><p>In 1963, Edward Lorenz introduced three equations to study convection. With these parameters, typical trajectories trace a strange attractor: bounded, intricate, and exquisitely sensitive to their starting point.</p><p>A tiny initial difference can grow into a very different future. That sensitivity is the <strong>butterfly effect</strong>. It isn’t randomness: the same initial conditions follow the same rules.</p></div><div class="equations" aria-label="Lorenz differential equations"><div><span>dx / dt</span><b>=</b><span>σ (y − x)</span></div><div><span>dy / dt</span><b>=</b><span>x (ρ − z) − y</span></div><div><span>dz / dt</span><b>=</b><span>xy − βz</span></div><p>σ = 10 &nbsp; · &nbsp; ρ = 28 &nbsp; · &nbsp; β = 8/3</p></div></div>
+      <details class="science-details"><summary>A note on the simulation</summary><div><p>The display projects the three-dimensional system onto the x–z plane. The separation readout uses the full Euclidean distance in x, y, and z. Time is dimensionless model time; playback speed changes how quickly we display it.</p><p>Paths are computed with fourth-order Runge–Kutta integration at a fixed step of 0.005. Numerical trajectories approximate the equations. Separation can temporarily shrink, and it does not grow forever on a bounded attractor. The most recent 25 model units remain in the trajectory display; the chart shows up to 100. The origin with no perturbation is an equilibrium and stays still.</p><p>Read more: <a href="https://en.wikipedia.org/wiki/Lorenz_system">Lorenz system</a> · <a href="https://journals.ametsoc.org/view/journals/atsc/20/2/1520-0469_1963_020_0130_dnf_2_0_co_2.xml">Lorenz’s 1963 paper</a>.</p></div></details>
+      <noscript><p class="no-script">Enable JavaScript to run the interactive experiment. The profile, projects, and explanation work without it.</p></noscript>
+    </section>
+    <section class="contact-section wrap section"><p class="eyebrow">Keep the conversation going</p><h2>Good ideas<br><span class="gradient-text">start somewhere.</span></h2><a class="button primary" href="https://www.linkedin.com/in/akanksha-sachan">Connect on LinkedIn</a><a class="text-link" href="https://github.com/sachha-naksha">Find me on GitHub</a></section>
+  </main>
+  <footer class="wrap site-footer"><span>© <span id="year">2026</span> Akanksha Sachan</span><span>A little order. A little chaos.</span><a href="https://github.com/sachha-naksha/sachha-naksha.github.io">View source</a></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
